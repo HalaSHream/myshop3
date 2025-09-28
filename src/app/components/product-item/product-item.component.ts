@@ -27,41 +27,17 @@ import { Product } from '../../models/product';
       text-align: center;
       transition: transform 0.2s, box-shadow 0.2s;
     }
-    .card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-    }
-    .card img {
-      width: 100%;
-      height: 200px;
-      object-fit: cover;
-      border-radius: 10px;
-      margin-bottom: 15px;
-    }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.15); }
+    .card img { width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin-bottom: 15px; }
     .card h3 { font-size: 1.2rem; margin: 10px 0; color: #333; }
     .card p { font-size: 1rem; color: #666; margin-bottom: 15px; }
-    .btn {
-      display: inline-block;
-      padding: 8px 16px;
-      background-color: #8866e1;
-      color: #fff;
-      border-radius: 8px;
-      text-decoration: none;
-      transition: background-color 0.2s;
-      border: none;
-      cursor: pointer;
-      margin-right: 8px;
-    }
-    .btn.add {
-      background-color: #28a745;
-    }
+    .btn { display: inline-block; padding: 8px 16px; background-color: #8866e1; color: #fff; border-radius: 8px; border: none; cursor: pointer; margin-right: 8px; }
+    .btn.add { background-color: #28a745; }
     .btn:hover { opacity: 0.95; }
   `]
 })
 export class ProductItemComponent {
   @Input() product!: Product;
-
-  // هذا المطلوب: يبعت المنتج للأب عند الضغط
   @Output() addToCart = new EventEmitter<Product>();
 
   onAddToCart() {

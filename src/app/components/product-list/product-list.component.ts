@@ -21,21 +21,8 @@ import { ProductItemComponent } from '../product-item/product-item.component';
     </div>
   `,
   styles: [`
-    :host {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 20px;
-      font-family: Arial, sans-serif;
-    }
-
-    .grid {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 30px;
-      max-width: 1200px;
-    }
+    :host { display: flex; flex-direction: column; align-items: center; padding: 20px; font-family: Arial, sans-serif; }
+    .grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; max-width: 1200px; }
   `]
 })
 export class ProductListComponent implements OnInit {
@@ -47,11 +34,13 @@ export class ProductListComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    this.products = this.productService.getProducts();
+    this.productService.getProducts().subscribe({
+      next: data => this.products = data,
+      error: err => console.error('Failed to load products', err)
+    });
   }
 
   handleAddToCart(product: Product) {
-    // الآن يتم إضافة المنتج عبر CartService — هذا يجعل السلوك حقيقي وليس مجرد console.log
     this.cartService.addToCart(product);
   }
 }
